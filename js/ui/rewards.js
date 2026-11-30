@@ -3,6 +3,7 @@
 // password (see services/lock.js). All values from rewards.json are set as
 // text, never HTML.
 
+import { profileAvatar } from './avatars.js';
 import { h, icon, openModal, field, input, select, chips, formError, toast, download } from './dom.js';
 import { fmt12, fmtDate, fmtDateMedium, isDate, isHM, hmToMin, minToHM, utcToZoned, zonedToUtc } from '../core/time.js';
 import {
@@ -601,7 +602,7 @@ function overview(ctx, r) {
     const last = ledger(r, k.id).filter((e) => !e.void).at(-1);
     const cat = last ? categoryMap(r).get(last.category) : null;
     return h('a', { class: 'reward-card', href: `#/rewards/${k.id}`, style: { '--kid': k.color || '#64748b' } },
-      h('div', { class: 'reward-card-head' }, h('div', { class: 'avatar avatar-sm' }, k.name.slice(0, 1)), h('strong', null, k.name)),
+      h('div', { class: 'reward-card-head' }, profileAvatar(ctx, k, { small: true }), h('strong', null, k.name)),
       h('div', { class: 'reward-card-balance' }, fmtMoney(s.balance, ppd)),
       h('div', { class: 'muted small' }, fmtPoints(s.balance)),
       h('div', { class: 'reward-card-month' }, `This month: ${fmtMoney(s.earned, ppd, { sign: true })} earned · ${fmtMoney(-s.deducted, ppd)} deducted`),

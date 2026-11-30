@@ -61,6 +61,15 @@ family-timetable/          ◄──   (every edit = a commit)    ──►   (C
    into the installed app on the other device (home-screen apps on iOS have their own storage,
    so paste it inside the installed app, not in Safari).
 
+## Profile pictures
+
+From **Kids** or **Manage → Family**, choose **Edit picture** to upload a photo or choose an
+animated character. Profiles without a photo show an animated character automatically.
+Photos are center-cropped and resized before saving. Photos and character choices stay in
+that browser or installed app only; they do not sync to GitHub, enter exports, or go into
+the calendar feed. Choose a character to replace a saved photo. If you use the iPhone
+home-screen app, set the picture inside that app. Reduced-motion settings disable animation.
+
 ## Rewards
 
 The Rewards tab shows each child's balance, a breakdown by activity and by deduction reason,

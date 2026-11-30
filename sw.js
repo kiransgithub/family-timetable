@@ -3,7 +3,7 @@
 // away) with the cache as the offline fallback. GitHub API and map calls
 // are never cached.
 
-const VERSION = 'ftm-v1.1.0';
+const VERSION = 'ftm-v1.1.1';
 const SHELL = [
   './',
   'index.html',
@@ -25,6 +25,7 @@ const SHELL = [
   'js/services/notify.js',
   'js/services/lock.js',
   'js/ui/dom.js',
+  'js/ui/avatars.js',
   'js/ui/views.js',
   'js/ui/manage.js',
   'js/ui/rewards.js',

@@ -12,6 +12,7 @@ import { geocode, parseLatLng, roadRoute } from '../services/geo.js';
 import { notificationsSupported, requestNotifications } from '../services/notify.js';
 import { Store, ValidationError } from '../store.js';
 import { fmtDays } from './views.js';
+import { profileAvatar, profilePictureButton } from './avatars.js';
 
 const DAY_OPTIONS = ['MO', 'TU', 'WE', 'TH', 'FR', 'SA', 'SU'].map((d) => ({ value: d, label: DOW_SHORT[d] }));
 
@@ -899,9 +900,9 @@ function familySection(ctx) {
   return [
     h('div', { class: 'section-head' }, h('h2', null, 'Family'), addBtn('Add', () => editMember(ctx, null))),
     ctx.db.members.map((m) => listRow([
-      h('div', { class: 'lrow-title' }, h('span', { class: 'dot', style: { background: m.color || '#94a3b8' } }), m.name, h('span', { class: 'badge badge-muted' }, m.role)),
+      h('div', { class: 'lrow-title profile-family-title' }, profileAvatar(ctx, m, { small: true }), m.name, h('span', { class: 'badge badge-muted' }, m.role)),
       m.dob ? h('div', { class: 'lrow-sub' }, `Born ${fmtDateMedium(m.dob)}${m.school?.grade ? ` · ${m.school.grade}` : ''}`) : null,
-    ], editBtn(() => editMember(ctx, m.id)))),
+    ], [profilePictureButton(ctx, m), editBtn(() => editMember(ctx, m.id))])),
     h('p', { class: 'muted small' }, `Ages and birthdays update on their own. Today is ${fmtDateMedium(today)}.`),
   ];
 }

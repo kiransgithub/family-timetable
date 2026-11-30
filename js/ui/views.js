@@ -1,6 +1,7 @@
 // Read-only views: Today, Week, Month and Kids.
 
 import { h, icon } from './dom.js';
+import { profileAvatar, profilePictureButton } from './avatars.js';
 import { addDays, addMonths, ageOn, daysInMonth, DOW, DOW_SHORT, fmt12, fmtDate, fmtDateLong, fmtMonth, fmtRange, hmToMin, isHM, nextBirthday, startOfWeek, WEEKDAYS } from '../core/time.js';
 import { forMember } from '../core/expand.js';
 import { describeSource, hasCoords } from '../core/commute.js';
@@ -327,11 +328,12 @@ export function renderKids(ctx) {
       const offDays = (cal?.days || []).filter((d) => (d.end || d.start) >= today).sort((a, b) => a.start.localeCompare(b.start)).slice(0, 5);
       return h('section', { class: 'kid-card', style: { '--kid': k.color || '#64748b' } },
         h('header', { class: 'kid-head' },
-          h('div', { class: 'avatar' }, k.name.slice(0, 1)),
+          profileAvatar(ctx, k),
           h('div', null,
             h('h2', null, k.name),
             age ? h('p', { class: 'kid-sub' }, `${age.years} years${age.months ? `, ${age.months} month${age.months === 1 ? '' : 's'}` : ''}${k.school?.grade ? ` · ${k.school.grade}` : ''}`) : null,
             bd ? h('p', { class: 'kid-sub' }, bd.inDays === 0 ? `🎂 ${bd.turns} today!` : `🎂 Turns ${bd.turns} on ${fmtDate(bd.date, { weekday: 'short', month: 'short', day: 'numeric' })} (${bd.inDays} day${bd.inDays === 1 ? '' : 's'})`) : null)),
+        profilePictureButton(ctx, k),
         school ? h('p', { class: 'kid-school' }, icon('pin'), school.name) : null,
         kidBalanceLink(ctx, k.id),
         k.notes ? h('p', { class: 'kid-notes' }, k.notes) : null,
