@@ -5,6 +5,7 @@ import { Store, RewardsStore } from './store.js';
 import { h, append, clear, icon, toast, openModal, closeTopModal } from './ui/dom.js';
 import { renderToday, renderWeek, renderMonth, renderKids } from './ui/views.js';
 import { renderManage, renderWelcome, openOccMenu, editEvent, locateAndRoute } from './ui/manage.js';
+import { profileAvatar } from './ui/avatars.js';
 import { renderRewards } from './ui/rewards.js';
 import { onLockChange } from './services/lock.js';
 import { expand, dayMarkers } from './core/expand.js';
@@ -123,7 +124,7 @@ function renderChrome(route, ready) {
     h('div', { class: 'topbar' },
       h('a', { class: 'brand', href: '#/today' }, h('img', { src: 'icons/icon-192.png', alt: '', width: '28', height: '28' }), h('span', null, store.db?.meta?.title || 'Family Timetable')),
       store.mode !== 'none' ? syncPill() : null),
-    ready && kids.length > 1 && route.name !== 'manage' && route.name !== 'rewards'
+    ready && kids.length > 0 && route.name !== 'manage' && route.name !== 'rewards'
       ? h('div', { class: 'filters', role: 'tablist', 'aria-label': 'Show' },
         [{ id: 'all', name: 'Everyone', color: null }, ...kids].map((k) => h('button', {
           class: `fchip ${state.filter === k.id ? 'fchip-on' : ''}`,
@@ -135,7 +136,7 @@ function renderChrome(route, ready) {
             localStorage.setItem('ftm.filter', k.id);
             render();
           },
-        }, k.color ? h('span', { class: 'dot', style: { background: k.color } }) : null, k.name)))
+        }, k.id === 'all' ? null : profileAvatar(ctx, k, { tiny: true }), k.name)))
       : null]);
   const tabs = document.getElementById('tabs');
   clear(tabs);

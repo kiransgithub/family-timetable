@@ -65,7 +65,9 @@ family-timetable/          ◄──   (every edit = a commit)    ──►   (C
 
 From **Kids** or **Manage → Family**, choose **Edit picture** to upload a photo or choose an
 animated character. Profiles without a photo show an animated character automatically.
-Photos are center-cropped and resized before saving. Photos and character choices stay in
+Drag, pinch or use the zoom slider to frame a face before saving. To reframe a previously
+saved picture, select the original photo again. Pictures appear in weekday activity cards,
+the Today view, the member filters and Rewards. Photos and character choices stay in
 that browser or installed app only; they do not sync to GitHub, enter exports, or go into
 the calendar feed. Choose a character to replace a saved photo. If you use the iPhone
 home-screen app, set the picture inside that app. Reduced-motion settings disable animation.

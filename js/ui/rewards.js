@@ -589,7 +589,7 @@ function kidSwitcher(ctx, r, current) {
   const kids = kidsOf(ctx.db).filter((k) => r.kids.includes(k.id));
   return h('div', { class: 'filters filters-inline', role: 'tablist', 'aria-label': 'Child' },
     h('a', { class: `fchip ${!current ? 'fchip-on' : ''}`, href: '#/rewards', role: 'tab', 'aria-selected': !current ? 'true' : 'false' }, 'Both'),
-    kids.map((k) => h('a', { class: `fchip ${current === k.id ? 'fchip-on' : ''}`, href: `#/rewards/${k.id}`, role: 'tab', 'aria-selected': current === k.id ? 'true' : 'false' }, h('span', { class: 'dot', style: { background: k.color || '#64748b' } }), k.name)));
+    kids.map((k) => h('a', { class: `fchip ${current === k.id ? 'fchip-on' : ''}`, href: `#/rewards/${k.id}`, role: 'tab', 'aria-selected': current === k.id ? 'true' : 'false' }, profileAvatar(ctx, k, { tiny: true }), k.name)));
 }
 
 function overview(ctx, r) {
@@ -692,7 +692,7 @@ function account(ctx, r, kid) {
   const trendTitle = nMonths === 1 ? fmtMonthShort(s.monthly[0].ym, true) : `Last ${nMonths} months`;
   return h('div', { class: 'account', style: { '--kid': kidColor(ctx, kid) } },
     h('section', { class: 'hero' },
-      h('div', { class: 'hero-top' }, h('div', { class: 'hero-label' }, `${name}'s balance`), lockChip(ctx)),
+      h('div', { class: 'hero-top' }, h('div', { class: 'hero-label profile-balance-label' }, profileAvatar(ctx, { id: kid }, { small: true }), `${name}'s balance`), lockChip(ctx)),
       h('div', { class: 'hero-value' }, money(s.balance)),
       h('div', { class: 'hero-sub' }, `${fmtPoints(s.balance)} · ${ppd} points = $1`),
       h('div', { class: 'hero-actions' },

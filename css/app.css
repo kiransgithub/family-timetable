@@ -592,3 +592,35 @@ input.amount-input { font-size: 1.5rem; font-weight: 700; font-variant-numeric: 
 .profile-options { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(106px, 1fr)); }
 .profile-option { display: grid; place-items: center; gap: 6px; padding: 8px 4px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); color: var(--text); font: inherit; font-size: .84rem; cursor: pointer; }
 .profile-option[aria-pressed="true"] { border-color: currentColor; box-shadow: inset 0 0 0 1px currentColor; font-weight: 700; }
+
+.avatar-xs { width: 22px; height: 22px; font-size: .76rem; }
+.profile-balance-label { display: flex; align-items: center; gap: 8px; }
+.witem .who-compact { display: flex; gap: 3px; flex-wrap: wrap; min-width: 0; }
+.witem .who-compact .avatar-xs { width: 19px; height: 19px; font-size: .68rem; }
+@media (max-width: 899px) {
+  .witem-check { padding-right: 17px; }
+  .witem-flag { position: absolute; right: 5px; top: 4px; }
+}
+.profile-sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.profile-crop-editor[hidden], .profile-preview[hidden] { display: none; }
+.profile-crop-editor { display: grid; gap: 8px; }
+.profile-crop-editor > button { justify-self: start; }
+.profile-crop-frame {
+  position: relative; width: min(100%, 246px); aspect-ratio: 1; overflow: hidden;
+  margin-inline: auto; border-radius: 14px; background: #10172b;
+  touch-action: none; cursor: grab; user-select: none;
+}
+.profile-crop-frame:active { cursor: grabbing; }
+.profile-crop-frame:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.profile-crop-frame canvas { display: block; width: 100%; height: 100%; }
+.profile-crop-frame::after {
+  content: ''; position: absolute; inset: 0; border-radius: 50%;
+  box-shadow: 0 0 0 120px rgb(8 12 24 / .66), inset 0 0 0 2px rgb(255 255 255 / .85);
+  pointer-events: none;
+}
+.profile-zoom { display: flex; align-items: center; gap: 10px; }
+.profile-zoom input[type=range] { flex: 1; min-width: 0; margin: 0; }
+.profile-zoom-value { min-width: 4ch; text-align: right; font-variant-numeric: tabular-nums; }

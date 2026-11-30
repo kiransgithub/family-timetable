@@ -23,11 +23,14 @@ function memberColor(ctx, id) {
   return ctx.db.members.find((m) => m.id === id)?.color || '#64748b';
 }
 
-function whoChips(ctx, ids) {
+function whoChips(ctx, ids, compact = false) {
   if (!ids?.length) return null;
-  return h('span', { class: 'who' }, ids.map((id) => {
+  return h('span', { class: compact ? 'who who-compact' : 'who' }, ids.map((id) => {
     const m = ctx.db.members.find((x) => x.id === id);
-    return h('span', { class: 'who-chip' }, h('span', { class: 'dot', style: { background: m?.color || '#64748b' } }), m?.name || id);
+    const name = m?.name || id;
+    return h('span', { class: 'who-chip', title: compact ? name : null },
+      m ? profileAvatar(ctx, m, { tiny: true }) : null,
+      h('span', { class: compact && m ? 'profile-sr-only' : null }, name));
   }));
 }
 
@@ -240,6 +243,7 @@ export function renderWeek(ctx, anyDate) {
         },
         h('span', { class: 'witem-time' }, o.startMin == null ? 'TBD' : fmt12(o.startMin)),
         h('span', { class: 'witem-title' }, `${o.emoji ? `${o.emoji} ` : ''}${o.title}`),
+        whoChips(ctx, o.who, true),
         o.trip && o.status !== 'cancelled' ? h('span', { class: 'witem-leave' }, icon('car'), fmt12(o.trip.leaveMin)) : null,
         o.status === 'check' ? h('span', { class: 'witem-flag' }, '?') : null))))
         : h('p', { class: 'wday-empty' }, '—')));

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  AVATARS, cropSquare, defaultAvatar, prepareProfilePhoto, readProfileArt, saveProfileArt,
+  AVATARS, cropSquare, defaultAvatar, moveCrop, prepareProfilePhoto, readProfileArt, saveProfileArt,
 } from '../js/ui/avatars.js';
 
 function memoryStorage() {
@@ -52,4 +52,13 @@ test('photo preparation rejects unsupported or oversized files and centers crops
   assert.deepEqual(cropSquare(1920, 1080), [420, 0, 1080, 1080]);
   assert.deepEqual(cropSquare(1080, 1920), [0, 420, 1080, 1080]);
   assert.deepEqual(cropSquare(256, 256), [0, 0, 256, 256]);
+});
+
+test('zoom and drag isolate an off-center face and always keep the crop inside the source', () => {
+  const crop = moveCrop(1200, 600, { zoom: 1, x: .5, y: .5 }, -90, 60, 240, 3);
+  assert.deepEqual(cropSquare(1200, 600, crop), [575, 150, 200, 200]);
+  const corner = moveCrop(1200, 600, crop, -1e6, 1e6, 240, 30);
+  assert.deepEqual(cropSquare(1200, 600, corner), [1100, 0, 100, 100]);
+  const portrait = moveCrop(600, 1200, { zoom: 1, x: .5, y: .5 }, 0, -1e6, 240, 2);
+  assert.deepEqual(cropSquare(600, 1200, portrait), [150, 900, 300, 300]);
 });
