@@ -280,12 +280,14 @@ function categoryOptions(r, kind) {
     if (!groups.has(g)) groups.set(g, []);
     groups.get(g).push(c);
   }
-  const sel = h('select', { 'aria-label': 'Category' });
+  const sel = h('select', { 'aria-label': 'Category', required: true });
+  sel.append(h('option', { value: '', disabled: true, selected: true }, 'Pick a category'));
   for (const [g, list] of groups) {
     const og = h('optgroup', { label: g });
     for (const c of list) og.append(h('option', { value: c.id }, `${c.emoji ? `${c.emoji} ` : ''}${c.label}`));
     sel.append(og);
   }
+  sel.value = '';
   return sel;
 }
 
@@ -358,6 +360,7 @@ function entryForm(ctx, kid, kind, by) {
           const points = toPoints();
           const problems = [];
           if (!points) problems.push('Enter an amount above zero.');
+          if (!cat.value) problems.push('Pick a category.');
           if (kind === 'deduct' && !note.value.trim()) problems.push('Add a reason for the deduction.');
           if (!isDate(date.value) || !isHM(time.value)) problems.push('Pick a date and time.');
           const atMs = problems.length ? 0 : zonedToUtc(date.value, hmToMin(time.value), tz);

@@ -588,7 +588,8 @@ input.amount-input { font-size: 1.5rem; font-weight: 700; font-variant-numeric: 
 @media (prefers-reduced-motion: reduce) { .profile-emoji { animation: none; } }
 .profile-edit { margin-block-start: 4px; }
 .profile-family-title { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
-.profile-preview { display: flex; align-items: center; gap: 12px; font-weight: 700; }
+.profile-preview { display: flex; flex-direction: column; align-items: center; gap: 10px; font-weight: 700; text-align: center; }
+.avatar-lg { width: min(70vw, 280px); height: min(70vw, 280px); font-size: 7rem; }
 .profile-options { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(106px, 1fr)); }
 .profile-option { display: grid; place-items: center; gap: 6px; padding: 8px 4px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); color: var(--text); font: inherit; font-size: .84rem; cursor: pointer; }
 .profile-option[aria-pressed="true"] { border-color: currentColor; box-shadow: inset 0 0 0 1px currentColor; font-weight: 700; }

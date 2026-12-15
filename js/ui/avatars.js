@@ -116,7 +116,7 @@ function avatarGraphic(avatar) {
     h('span', { class: 'profile-emoji' }, AVATARS[avatar].emoji));
 }
 
-export function profileAvatar(ctx, member, { small = false, tiny = false, art } = {}) {
+export function profileAvatar(ctx, member, { small = false, tiny = false, large = false, art } = {}) {
   const p = art || readProfileArt(ctx.store, member.id);
   const avatar = ownAvatar(p.avatar) ? p.avatar : defaultAvatar(member.id);
   const fallback = avatarGraphic(avatar);
@@ -124,7 +124,7 @@ export function profileAvatar(ctx, member, { small = false, tiny = false, art } 
     class: 'profile-photo', src: p.photo, alt: '',
     onerror: (e) => e.currentTarget.remove(),
   }) : null;
-  return h('span', { class: `avatar profile-avatar${tiny ? ' avatar-xs' : small ? ' avatar-sm' : ''}`, 'aria-hidden': 'true' },
+  return h('span', { class: `avatar profile-avatar${tiny ? ' avatar-xs' : small ? ' avatar-sm' : large ? ' avatar-lg' : ''}`, 'aria-hidden': 'true' },
     fallback, photo);
 }
 
@@ -225,7 +225,7 @@ function editProfilePicture(ctx, member) {
   function render() {
     preview.hidden = !!source;
     editor.hidden = !source;
-    clear(preview).append(profileAvatar(ctx, member, { art: draft }),
+    clear(preview).append(profileAvatar(ctx, member, { art: draft, large: true }),
       h('span', null, draft.photo ? 'Photo preview' : AVATARS[draft.avatar].label));
     for (const [id, button] of avatarButtons) {
       button.setAttribute('aria-pressed', String(!source && !draft.photo && draft.avatar === id));
